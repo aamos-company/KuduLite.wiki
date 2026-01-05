@@ -15,6 +15,7 @@ With this feature, each app instance (or VM in the App Service plan) gets it's o
 * You need to set the app setting `WEBSITES_ENABLE_APP_CACHE=true`.
 * After setting this app setting, you will need to do a new deployment in order for the build artifacts to be available to AppCache.
 * Browse to your app.
+* **Important**: App Cache does not work with Java applications (Java SE or Tomcat "codeless" options). This option is unsupported. Java deployments do not use Oryx, which is what App Cache relies on for proper build functionality.
 
 ## Workflow
 
@@ -28,6 +29,7 @@ When the app setting is set, the container goes through a recycle to pick up the
  - There will be no shared volumes between multiple instances of an app.
  - Currently the docker volume created is read only. So the app cannot write any file etc. onto the volume.
  - AppCache and Run from Package are completely different ways of presenting the app content. Currently these settings are incompatible with each other.
+ - App Cache does not work with Java applications (Java SE or Tomcat "codeless" options).
 
 # How can I file an issue?
 You could either open a support incident on Azure or Open an issue in [ImageBuilder Issues](https://github.com/azure-app-service/imagebuilder/issues) for any issues encountered on this regard.
